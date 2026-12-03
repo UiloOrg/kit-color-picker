@@ -1,0 +1,6 @@
+{
+  "meta.title": "颜色选择器",
+  "meta.description": "可视化选择颜色，支持色板拖动、色相调节、十六进制输入与预设色。",
+  "examples.BasicDemo": "基础用法",
+  "examples.InlineDemo": "内联面板"
+}

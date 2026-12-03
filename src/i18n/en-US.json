@@ -1,0 +1,6 @@
+{
+  "meta.title": "Color picker",
+  "meta.description": "Pick colors visually with a saturation panel, hue slider, hex input and presets.",
+  "examples.BasicDemo": "Basic",
+  "examples.InlineDemo": "Inline panel"
+}

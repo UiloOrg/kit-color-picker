@@ -1,0 +1,22 @@
+node_modules/
+dist/
+out/
+release/
+.turbo/
+coverage/
+*.log
+.DS_Store
+*.tsbuildinfo
+.vite/
+tests/artifacts/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# 本地 npm 配置只放用户级 ~/.npmrc
+.npmrc
+
+# 规则索引产物（本地生成）
+/AGENTS.md
+
+# 本机规则（不提交）
+/AGENTS.local.md
