@@ -1,6 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-import { runMobileAudit } from '../../../../../tests/mobile/audit';
+import {
+  captureFor,
+  checkLayout,
+  checkSpecial,
+  checkTouchAndFont,
+  hasFontAudit,
+  hasSpecialAudit,
+  hasTouchAudit,
+  openMobilePage,
+} from '../../../../../tests/mobile/audit';
 
 test.use({
   viewport: { width: 390, height: 844 },
@@ -8,6 +17,25 @@ test.use({
   hasTouch: true,
 });
 
-test('移动端适配：color-picker', async ({ page }, testInfo) => {
-  await runMobileAudit(expect, page, testInfo, 'color-picker', { selector: '.u-color-picker' });
+test('移动端 · 布局：无横向溢出', async ({ page }, testInfo) => {
+  await openMobilePage(expect, page);
+  await checkLayout(expect, page, 'color-picker');
+  await captureFor(page, testInfo, '.u-color-picker', '01-layout');
+});
+
+test('移动端 · 触控与输入字号：≥44px / ≥16px', async ({ page }, testInfo) => {
+  test.skip(
+    !hasTouchAudit('color-picker') && !hasFontAudit('color-picker'),
+    '该组件不包含可交互控件或输入',
+  );
+  await openMobilePage(expect, page);
+  await checkTouchAndFont(expect, page, 'color-picker');
+  await captureFor(page, testInfo, '.u-color-picker', '02-touch');
+});
+
+test('移动端 · 组件专项行为', async ({ page }, testInfo) => {
+  test.skip(!hasSpecialAudit('color-picker'), '该组件无移动端专项行为');
+  await openMobilePage(expect, page);
+  await checkSpecial(expect, page, 'color-picker');
+  await captureFor(page, testInfo, '.u-color-picker', '03-special');
 });

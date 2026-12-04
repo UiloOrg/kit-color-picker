@@ -185,9 +185,13 @@ const close = (): void => {
 };
 
 const exposedSubComponents = reactive<Expose['subComponents']>({ popover: null });
-watch(popoverRef, (value) => {
-  exposedSubComponents.popover = value;
-}, { immediate: true });
+watch(
+  popoverRef,
+  (value) => {
+    exposedSubComponents.popover = value;
+  },
+  { immediate: true },
+);
 
 const exposed: Expose = {
   open: () => {
@@ -200,12 +204,7 @@ defineExpose(exposed);
 </script>
 
 <template>
-  <UPopover
-    v-if="!inline"
-    ref="popoverRef"
-    v-bind="popoverProps"
-    v-on="popoverEvents"
-  >
+  <UPopover v-if="!inline" ref="popoverRef" v-bind="popoverProps" v-on="popoverEvents">
     <button
       type="button"
       class="u-color-picker__trigger"

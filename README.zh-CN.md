@@ -78,19 +78,19 @@ const color = ref('#0ea5e9');
 
 ### 属性
 
-| 属性            | 类型              | 默认值                                                                                     | 说明                                  |
-| --------------- | ----------------- | ------------------------------------------------------------------------------------------ | ------------------------------------- |
-| `modelValue?`   | `string`          | `undefined`                                                                                | 颜色值（hex）。                       |
-| `defaultValue?` | `string`          | `'#5e6ad2'`                                                                                | 非受控初始颜色。                      |
-| `size?`         | `ColorPickerSize` | `'md'`                                                                                     | 控件尺寸。                            |
-| `disabled?`     | `boolean`         | `false`                                                                                    | 是否禁用。                            |
-| `inline?`       | `boolean`         | `false`                                                                                    | 内联渲染面板，用于文档或嵌入式预览。  |
-| `showValue?`    | `boolean`         | `true`                                                                                     | 触发器是否显示颜色值。                |
-| `presets?`      | `string[]`        | `['#5e6ad2', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b', '#0f172a']` | 预设颜色。                            |
-| `label?`        | `string`          | `''`                                                                                       | 可访问名称。                          |
-| `placement?`    | `Placement`       | `'bottom'`                                                                                 | 浮层出现位置。                        |
-| `appendTo?`     | `OverlayTarget`   | `—`                                                                                        | 挂载位置；默认使用全局 overlay 容器。 |
-| `subComponents?` | `SubComponents`  | `{}`                                                                                       | 内部组件配置。                        |
+| 属性             | 类型              | 默认值                                                                                     | 说明                                  |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------ | ------------------------------------- |
+| `modelValue?`    | `string`          | `undefined`                                                                                | 颜色值（hex）。                       |
+| `defaultValue?`  | `string`          | `'#5e6ad2'`                                                                                | 非受控初始颜色。                      |
+| `size?`          | `ColorPickerSize` | `'md'`                                                                                     | 控件尺寸。                            |
+| `disabled?`      | `boolean`         | `false`                                                                                    | 是否禁用。                            |
+| `inline?`        | `boolean`         | `false`                                                                                    | 内联渲染面板，用于文档或嵌入式预览。  |
+| `showValue?`     | `boolean`         | `true`                                                                                     | 触发器是否显示颜色值。                |
+| `presets?`       | `string[]`        | `['#5e6ad2', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b', '#0f172a']` | 预设颜色。                            |
+| `label?`         | `string`          | `''`                                                                                       | 可访问名称。                          |
+| `placement?`     | `Placement`       | `'bottom'`                                                                                 | 浮层出现位置。                        |
+| `appendTo?`      | `OverlayTarget`   | `—`                                                                                        | 挂载位置；默认使用全局 overlay 容器。 |
+| `subComponents?` | `SubComponents`   | `{}`                                                                                       | 内部组件配置。                        |
 
 ### 事件
 
@@ -101,11 +101,11 @@ const color = ref('#0ea5e9');
 
 ### 实例方法
 
-| 方法            | 类型                                  | 说明             |
-| --------------- | ------------------------------------- | ---------------- |
-| `open`          | `() => void`                          | 打开浮层。       |
-| `close`         | `() => void`                          | 关闭浮层。       |
-| `subComponents` | `{ popover: ComponentPublicInstance }` | 内部 popover 实例。 |
+| 方法            | 类型                                           | 说明           |
+| --------------- | ---------------------------------------------- | -------------- |
+| `open`          | `() => void`                                   | 打开浮层。     |
+| `close`         | `() => void`                                   | 关闭浮层。     |
+| `subComponents` | `{ popover: ComponentPublicInstance \| null }` | 内部组件实例。 |
 
 ### 类型定义
 
@@ -116,3 +116,20 @@ const color = ref('#0ea5e9');
 ```ts
 'sm' | 'md' | 'lg';
 ```
+
+#### `SubComponents`
+
+内部组件配置。
+
+| 字段       | 类型                     | 默认值 | 说明           |
+| ---------- | ------------------------ | ------ | -------------- |
+| `popover?` | `ColorPickerPopoverPart` | `—`    | 内部 popover。 |
+
+#### `ColorPickerPopoverPart`
+
+内部 popover 配置。
+
+| 字段      | 类型                          | 默认值 | 说明            |
+| --------- | ----------------------------- | ------ | --------------- |
+| `props?`  | `Partial<PopoverProps>`       | `—`    | popover props。 |
+| `events?` | `EventHandlers<PopoverEmits>` | `—`    | popover 事件。  |
