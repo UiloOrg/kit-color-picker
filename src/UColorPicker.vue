@@ -120,6 +120,8 @@ import { normalizeHex } from './color';
 import type { OverlayTarget, Placement } from '@uilo/kit-overlay';
 
 const rawProps = withDefaults(defineProps<Props>(), {
+  modelValue: undefined,
+  appendTo: undefined,
   defaultValue: '#5e6ad2',
   size: 'md',
   disabled: false,
@@ -252,7 +254,7 @@ defineExpose(exposed);
   align-items: center;
   gap: var(--uilo-space-2);
   box-sizing: border-box;
-  height: var(--uilo-control-height-md);
+  min-height: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
   padding: 0 var(--uilo-space-2);
   color: var(--uilo-color-text-primary);
   font: inherit;
@@ -267,23 +269,27 @@ defineExpose(exposed);
 }
 
 .u-color-picker__trigger--sm {
-  height: var(--uilo-control-height-sm);
+  min-height: max(var(--uilo-control-height-sm), var(--uilo-control-height-touch-min));
 }
 
 .u-color-picker__trigger--lg {
-  height: var(--uilo-control-height-lg);
+  min-height: max(var(--uilo-control-height-lg), var(--uilo-control-height-touch-min));
 }
 
 .u-color-picker__trigger:hover {
   border-color: var(--uilo-color-border-strong);
 }
 
-.u-color-picker__trigger.is-open,
-.u-color-picker__trigger:focus-visible {
+.u-color-picker__trigger.is-open {
   border-color: var(--uilo-color-focus-ring);
-  outline: none;
   box-shadow: 0 0 0 var(--uilo-focus-ring-width)
     color-mix(in oklch, var(--uilo-color-focus-ring) 18%, transparent);
+}
+
+.u-color-picker__trigger:focus-visible {
+  border-color: var(--uilo-color-focus-ring);
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-color-picker__trigger.is-disabled {
