@@ -259,7 +259,7 @@ defineExpose(exposed);
   font-size: var(--uilo-font-size-12);
   cursor: pointer;
   background: var(--uilo-color-bg-surface);
-  border: 1px solid var(--uilo-color-border-input);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-input);
   border-radius: var(--uilo-radius-md);
   transition:
     border-color var(--uilo-duration-fast) var(--uilo-ease-out),
@@ -293,9 +293,9 @@ defineExpose(exposed);
 
 .u-color-picker__swatch {
   flex: none;
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--uilo-color-border-default);
+  width: var(--uilo-size-18);
+  height: var(--uilo-size-18);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-sm);
 }
 
@@ -306,8 +306,8 @@ defineExpose(exposed);
 
 .u-color-picker__chevron {
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: var(--uilo-size-14);
+  height: var(--uilo-size-14);
   color: var(--uilo-color-text-muted);
 }
 
@@ -324,7 +324,7 @@ defineExpose(exposed);
   width: max-content;
   padding: var(--uilo-space-2);
   background: var(--uilo-color-bg-raised);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   box-shadow: var(--uilo-shadow-md);
 }

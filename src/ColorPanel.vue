@@ -221,7 +221,7 @@ const pickPreset = (value: string): void => {
   display: flex;
   flex-direction: column;
   gap: var(--uilo-space-2);
-  width: 220px;
+  width: var(--uilo-size-220);
   color: var(--uilo-color-text-primary);
   font-family: var(--uilo-font-sans);
 }
@@ -233,7 +233,7 @@ const pickPreset = (value: string): void => {
 .u-color-panel__sv {
   position: relative;
   width: 100%;
-  height: 132px;
+  height: var(--uilo-size-132);
   cursor: crosshair;
   border-radius: var(--uilo-radius-sm);
   touch-action: none;
@@ -241,12 +241,12 @@ const pickPreset = (value: string): void => {
 
 .u-color-panel__thumb {
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: var(--uilo-size-12);
+  height: var(--uilo-size-12);
   background: transparent;
 
   /* 选中环固定白色，保证在任意色板上可见 */
-  border: 2px solid var(--uilo-color-white);
+  border: var(--uilo-border-width-strong) solid var(--uilo-color-white);
   border-radius: var(--uilo-radius-full);
   box-shadow: var(--uilo-shadow-sm);
   transform: translate(-50%, -50%);
@@ -255,7 +255,7 @@ const pickPreset = (value: string): void => {
 
 .u-color-panel__hue {
   position: relative;
-  height: 12px;
+  height: var(--uilo-size-12);
   border-radius: var(--uilo-radius-full);
 }
 
@@ -263,7 +263,7 @@ const pickPreset = (value: string): void => {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 12px;
+  height: var(--uilo-size-12);
   margin: 0;
   appearance: none;
   cursor: pointer;
@@ -272,22 +272,22 @@ const pickPreset = (value: string): void => {
 }
 
 .u-color-panel__hue-input::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
+  width: var(--uilo-size-16);
+  height: var(--uilo-size-16);
   appearance: none;
   cursor: pointer;
   background: var(--uilo-color-bg-surface);
-  border: 2px solid var(--uilo-color-border-strong);
+  border: var(--uilo-border-width-strong) solid var(--uilo-color-border-strong);
   border-radius: var(--uilo-radius-full);
   box-shadow: var(--uilo-shadow-sm);
 }
 
 .u-color-panel__hue-input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: var(--uilo-size-16);
+  height: var(--uilo-size-16);
   cursor: pointer;
   background: var(--uilo-color-bg-surface);
-  border: 2px solid var(--uilo-color-border-strong);
+  border: var(--uilo-border-width-strong) solid var(--uilo-color-border-strong);
   border-radius: var(--uilo-radius-full);
   box-shadow: var(--uilo-shadow-sm);
 }
@@ -300,9 +300,9 @@ const pickPreset = (value: string): void => {
 
 .u-color-panel__preview {
   flex: none;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--uilo-color-border-default);
+  width: var(--uilo-size-28);
+  height: var(--uilo-size-28);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-sm);
 }
 
@@ -310,13 +310,13 @@ const pickPreset = (value: string): void => {
   box-sizing: border-box;
   flex: 1;
   min-width: 0;
-  height: 28px;
+  height: var(--uilo-size-28);
   padding: 0 var(--uilo-space-2);
   color: var(--uilo-color-text-primary);
   font-family: var(--uilo-font-mono);
   font-size: var(--uilo-font-size-12);
   background: var(--uilo-color-bg-surface);
-  border: 1px solid var(--uilo-color-border-input);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-input);
   border-radius: var(--uilo-radius-sm);
   outline: none;
 }
@@ -334,11 +334,11 @@ const pickPreset = (value: string): void => {
 }
 
 .u-color-panel__preset {
-  width: 18px;
-  height: 18px;
+  width: var(--uilo-size-18);
+  height: var(--uilo-size-18);
   padding: 0;
   cursor: pointer;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-sm);
 }
 
