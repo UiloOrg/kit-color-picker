@@ -310,11 +310,11 @@ const pickPreset = (value: string): void => {
   box-sizing: border-box;
   flex: 1;
   min-width: 0;
-  height: var(--uilo-size-28);
+  min-height: max(var(--uilo-size-28), var(--uilo-control-height-touch-min));
   padding: 0 var(--uilo-space-2);
   color: var(--uilo-color-text-primary);
   font-family: var(--uilo-font-mono);
-  font-size: var(--uilo-font-size-12);
+  font-size: max(var(--uilo-font-size-12), var(--uilo-font-size-input-md));
   background: var(--uilo-color-bg-surface);
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-input);
   border-radius: var(--uilo-radius-sm);
@@ -322,9 +322,7 @@ const pickPreset = (value: string): void => {
 }
 
 .u-color-panel__hex:focus {
-  border-color: var(--uilo-color-focus-ring);
-  box-shadow: 0 0 0 var(--uilo-focus-ring-width)
-    color-mix(in oklch, var(--uilo-color-focus-ring) 18%, transparent);
+  border-color: var(--uilo-color-border-strong);
 }
 
 .u-color-panel__presets {
@@ -342,8 +340,37 @@ const pickPreset = (value: string): void => {
   border-radius: var(--uilo-radius-sm);
 }
 
-.u-color-panel__preset:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
+@media (pointer: coarse), (width <= 640px) {
+  .u-color-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .u-color-panel__preset {
+    position: relative;
+    width: var(--uilo-size-32);
+    height: var(--uilo-size-32);
+  }
+
+  .u-color-panel__preset::after {
+    position: absolute;
+    inset: calc((var(--uilo-size-32) - var(--uilo-control-height-touch-min)) / 2);
+    content: '';
+  }
+
+  .u-color-panel__preview {
+    width: var(--uilo-control-height-touch-min);
+    height: var(--uilo-control-height-touch-min);
+  }
+
+  .u-color-panel__hue-input {
+    height: var(--uilo-size-24);
+  }
+
+  .u-color-panel__hue-input::-webkit-slider-thumb,
+  .u-color-panel__hue-input::-moz-range-thumb {
+    width: var(--uilo-size-24);
+    height: var(--uilo-size-24);
+  }
 }
 </style>

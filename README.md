@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UColorPicker Color picker
 
 English | [简体中文](https://github.com/UiloOrg/kit-color-picker/blob/main/README.zh-CN.md)
@@ -78,19 +85,20 @@ const color = ref('#0ea5e9');
 
 ### Props
 
-| Prop             | Type              | Default                                                                                    | Description |
-| ---------------- | ----------------- | ------------------------------------------------------------------------------------------ | ----------- |
-| `modelValue?`    | `string`          | `undefined`                                                                                | —           |
-| `defaultValue?`  | `string`          | `'#5e6ad2'`                                                                                | —           |
-| `size?`          | `ColorPickerSize` | `'md'`                                                                                     | —           |
-| `disabled?`      | `boolean`         | `false`                                                                                    | —           |
-| `inline?`        | `boolean`         | `false`                                                                                    | —           |
-| `showValue?`     | `boolean`         | `true`                                                                                     | —           |
-| `presets?`       | `string[]`        | `['#5e6ad2', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b', '#0f172a']` | —           |
-| `label?`         | `string`          | `''`                                                                                       | —           |
-| `placement?`     | `Placement`       | `'bottom'`                                                                                 | —           |
-| `appendTo?`      | `OverlayTarget`   | `—`                                                                                        | —           |
-| `subComponents?` | `SubComponents`   | `{}`                                                                                       | —           |
+| Prop             | Type                             | Default                                                                                    | Description                                             |
+| ---------------- | -------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| `modelValue?`    | `string`                         | `—`                                                                                        | —                                                       |
+| `defaultValue?`  | `string`                         | `'#5e6ad2'`                                                                                | —                                                       |
+| `size?`          | `ColorPickerSize`                | `'md'`                                                                                     | —                                                       |
+| `disabled?`      | `boolean`                        | `false`                                                                                    | —                                                       |
+| `inline?`        | `boolean`                        | `false`                                                                                    | —                                                       |
+| `showValue?`     | `boolean`                        | `true`                                                                                     | —                                                       |
+| `presets?`       | `string[]`                       | `['#5e6ad2', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b', '#0f172a']` | —                                                       |
+| `label?`         | `string`                         | `''`                                                                                       | —                                                       |
+| `placement?`     | `Placement`                      | `'bottom'`                                                                                 | —                                                       |
+| `appendTo?`      | `OverlayTarget`                  | `—`                                                                                        | —                                                       |
+| `mobileMode?`    | `'auto' \| 'popover' \| 'sheet'` | `—`                                                                                        | Mobile panel mode; `auto` follows the input capability. |
+| `subComponents?` | `SubComponents`                  | `{}`                                                                                       | —                                                       |
 
 ### Events
 
@@ -124,6 +132,7 @@ Internal component configuration.
 | Field      | Type                     | Default | Description       |
 | ---------- | ------------------------ | ------- | ----------------- |
 | `popover?` | `ColorPickerPopoverPart` | `—`     | Internal popover. |
+| `drawer?`  | `ColorPickerDrawerPart`  | `—`     | Internal drawer.  |
 
 #### `ColorPickerPopoverPart`
 
@@ -133,3 +142,12 @@ Internal popover configuration.
 | --------- | ----------------------------- | ------- | --------------- |
 | `props?`  | `Partial<PopoverProps>`       | `—`     | Popover props.  |
 | `events?` | `EventHandlers<PopoverEmits>` | `—`     | Popover events. |
+
+#### `ColorPickerDrawerPart`
+
+Internal drawer configuration.
+
+| Field     | Type                         | Default | Description |
+| --------- | ---------------------------- | ------- | ----------- |
+| `props?`  | `Partial<MobileDrawerProps>` | `—`     | —           |
+| `events?` | `EventHandlers<DrawerEmits>` | `—`     | —           |

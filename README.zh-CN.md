@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UColorPicker 颜色选择器
 
 [English](https://github.com/UiloOrg/kit-color-picker/blob/main/README.md) | 简体中文
@@ -78,19 +85,20 @@ const color = ref('#0ea5e9');
 
 ### 属性
 
-| 属性             | 类型              | 默认值                                                                                     | 说明                                  |
-| ---------------- | ----------------- | ------------------------------------------------------------------------------------------ | ------------------------------------- |
-| `modelValue?`    | `string`          | `undefined`                                                                                | 颜色值（hex）。                       |
-| `defaultValue?`  | `string`          | `'#5e6ad2'`                                                                                | 非受控初始颜色。                      |
-| `size?`          | `ColorPickerSize` | `'md'`                                                                                     | 控件尺寸。                            |
-| `disabled?`      | `boolean`         | `false`                                                                                    | 是否禁用。                            |
-| `inline?`        | `boolean`         | `false`                                                                                    | 内联渲染面板，用于文档或嵌入式预览。  |
-| `showValue?`     | `boolean`         | `true`                                                                                     | 触发器是否显示颜色值。                |
-| `presets?`       | `string[]`        | `['#5e6ad2', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b', '#0f172a']` | 预设颜色。                            |
-| `label?`         | `string`          | `''`                                                                                       | 可访问名称。                          |
-| `placement?`     | `Placement`       | `'bottom'`                                                                                 | 浮层出现位置。                        |
-| `appendTo?`      | `OverlayTarget`   | `—`                                                                                        | 挂载位置；默认使用全局 overlay 容器。 |
-| `subComponents?` | `SubComponents`   | `{}`                                                                                       | 内部组件配置。                        |
+| 属性             | 类型                             | 默认值                                                                                     | 说明                                  |
+| ---------------- | -------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------- |
+| `modelValue?`    | `string`                         | `—`                                                                                        | 颜色值（hex）。                       |
+| `defaultValue?`  | `string`                         | `'#5e6ad2'`                                                                                | 非受控初始颜色。                      |
+| `size?`          | `ColorPickerSize`                | `'md'`                                                                                     | 控件尺寸。                            |
+| `disabled?`      | `boolean`                        | `false`                                                                                    | 是否禁用。                            |
+| `inline?`        | `boolean`                        | `false`                                                                                    | 内联渲染面板，用于文档或嵌入式预览。  |
+| `showValue?`     | `boolean`                        | `true`                                                                                     | 触发器是否显示颜色值。                |
+| `presets?`       | `string[]`                       | `['#5e6ad2', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b', '#0f172a']` | 预设颜色。                            |
+| `label?`         | `string`                         | `''`                                                                                       | 可访问名称。                          |
+| `placement?`     | `Placement`                      | `'bottom'`                                                                                 | 浮层出现位置。                        |
+| `appendTo?`      | `OverlayTarget`                  | `—`                                                                                        | 挂载位置；默认使用全局 overlay 容器。 |
+| `mobileMode?`    | `'auto' \| 'popover' \| 'sheet'` | `—`                                                                                        | 移动面板模式；`auto` 按输入能力切换。 |
+| `subComponents?` | `SubComponents`                  | `{}`                                                                                       | 内部组件配置。                        |
 
 ### 事件
 
@@ -124,6 +132,7 @@ const color = ref('#0ea5e9');
 | 字段       | 类型                     | 默认值 | 说明           |
 | ---------- | ------------------------ | ------ | -------------- |
 | `popover?` | `ColorPickerPopoverPart` | `—`    | 内部 popover。 |
+| `drawer?`  | `ColorPickerDrawerPart`  | `—`    | 内部抽屉。     |
 
 #### `ColorPickerPopoverPart`
 
@@ -133,3 +142,12 @@ const color = ref('#0ea5e9');
 | --------- | ----------------------------- | ------ | --------------- |
 | `props?`  | `Partial<PopoverProps>`       | `—`    | popover props。 |
 | `events?` | `EventHandlers<PopoverEmits>` | `—`    | popover 事件。  |
+
+#### `ColorPickerDrawerPart`
+
+内部抽屉配置。
+
+| 字段      | 类型                         | 默认值 | 说明 |
+| --------- | ---------------------------- | ------ | ---- |
+| `props?`  | `Partial<MobileDrawerProps>` | `—`    | —    |
+| `events?` | `EventHandlers<DrawerEmits>` | `—`    | —    |

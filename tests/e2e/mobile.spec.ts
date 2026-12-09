@@ -39,3 +39,24 @@ test('移动端 · 组件专项行为', async ({ page }, testInfo) => {
   await checkSpecial(expect, page, 'color-picker');
   await captureFor(page, testInfo, '.u-color-picker', '03-special');
 });
+
+test('移动端抽屉使用统一底部操作', async ({ page }) => {
+  await openMobilePage(expect, page);
+  await page.locator('.u-color-picker__trigger').first().click();
+  await expect(page.locator('[data-uilo-drawer-action="cancel"]')).toBeVisible();
+  await expect(page.locator('[data-uilo-drawer-action="confirm"]')).toBeVisible();
+});
+
+test.describe('Android 平板', () => {
+  test.use({ viewport: { width: 800, height: 1280 }, hasTouch: true });
+
+  test('平板触屏仍使用底部面板', async ({ page }, testInfo) => {
+    await openMobilePage(expect, page);
+    await page.locator('.u-color-picker__trigger').first().click();
+    const panel = page.locator('.u-popup.u-popup--bottom').first();
+    await expect(panel).toBeVisible();
+    const bottom = await panel.evaluate((element) => element.getBoundingClientRect().bottom);
+    expect(Math.abs(bottom - 1280)).toBeLessThanOrEqual(2);
+    await captureFor(page, testInfo, '.u-popup.u-popup--bottom', '04-tablet-sheet');
+  });
+});

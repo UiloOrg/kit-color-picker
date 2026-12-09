@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { PopoverEmits, PopoverProps } from '@uilo/kit-popover';
+import type { DrawerEmits, MobileDrawerProps } from '@uilo/kit-drawer';
 import type { EventHandlers } from '@uilo/kit-sub-components';
 import type { ComponentPublicInstance } from 'vue';
 
@@ -27,6 +28,15 @@ export interface ColorPickerPopoverPart {
 }
 
 /**
+ * 内部抽屉配置。
+ * @en Internal drawer configuration.
+ */
+export interface ColorPickerDrawerPart {
+  props?: Partial<MobileDrawerProps>;
+  events?: EventHandlers<DrawerEmits>;
+}
+
+/**
  * 内部组件配置。
  * @en Internal component configuration.
  */
@@ -36,6 +46,11 @@ export interface SubComponents {
    * @en Internal popover.
    */
   popover?: ColorPickerPopoverPart;
+  /**
+   * 内部抽屉。
+   * @en Internal drawer.
+   */
+  drawer?: ColorPickerDrawerPart;
 }
 
 /** 颜色选择器属性。 */
@@ -85,6 +100,12 @@ export interface Props {
   placement?: Placement;
   /** 挂载位置；默认使用全局 overlay 容器。 */
   appendTo?: OverlayTarget;
+  /**
+   * 移动面板模式；`auto` 按输入能力切换。
+   * @default 'auto'
+   * @en Mobile panel mode; `auto` follows the input capability.
+   */
+  mobileMode?: 'auto' | 'popover' | 'sheet';
   /** 内部组件配置。 */
   subComponents?: SubComponents;
 }
@@ -110,6 +131,7 @@ export interface Expose {
 
 <script setup lang="ts">
 import { useComponentProps, useComponentSize } from '@uilo/kit-config';
+import { UDrawerActions, UDrawerMobile, useMobileDrawer } from '@uilo/kit-drawer';
 import { UPopover } from '@uilo/kit-popover';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { computed, reactive, ref, watch } from 'vue';
@@ -139,14 +161,24 @@ const rawProps = withDefaults(defineProps<Props>(), {
   ],
   label: '',
   placement: 'bottom',
+  mobileMode: undefined,
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
 const props = useComponentProps('UColorPicker', rawProps);
 const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'], 'UColorPicker');
 const open = ref(false);
+const { isSheet, sheetOpen, popoverOpen } = useMobileDrawer({
+  open: () => open.value,
+  mode: () => props.mobileMode,
+});
 const inner = ref(normalizeHex(props.defaultValue));
 const current = computed(() => normalizeHex(props.modelValue ?? inner.value));
+const sheetValue = ref(current.value);
+
+watch(open, (value) => {
+  if (value) sheetValue.value = current.value;
+});
 
 watch(
   () => props.modelValue,
@@ -163,6 +195,16 @@ const commit = (value: string): void => {
   emit('change', next);
 };
 
+const confirmSheet = (): void => {
+  commit(sheetValue.value);
+  close();
+};
+
+const cancelSheet = (): void => {
+  sheetValue.value = current.value;
+  close();
+};
+
 const onOpenChange = (next: boolean): void => {
   if (!props.disabled) open.value = next;
 };
@@ -170,11 +212,18 @@ const onOpenChange = (next: boolean): void => {
 const popoverRef = ref<ComponentPublicInstance | null>(null);
 const popoverProps = computed<Partial<PopoverProps>>(() =>
   mergeSubProps(props.subComponents?.popover?.props ?? {}, {
-    open: open.value,
+    open: popoverOpen.value,
     appendTo: props.appendTo,
     placement: props.placement,
     label: props.label || current.value,
   }),
+);
+const drawerProps = computed<MobileDrawerProps>(
+  () =>
+    mergeSubProps(props.subComponents?.drawer?.props ?? {}, {
+      open: sheetOpen.value,
+      title: props.label || current.value,
+    }) as MobileDrawerProps,
 );
 const popoverEvents = computed(() =>
   mergeSubEvents(props.subComponents?.popover?.events, {
@@ -236,7 +285,23 @@ defineExpose(exposed);
       />
     </template>
   </UPopover>
-  <div v-else class="u-color-picker__inline">
+  <UDrawerMobile v-if="!inline && isSheet" v-bind="drawerProps" @update:open="onOpenChange">
+    <div class="u-color-picker__sheet">
+      <ColorPanel
+        :value="sheetValue"
+        :presets="presets"
+        :disabled="disabled"
+        :hex-label="label ? `${label} hex` : undefined"
+        :hue-label="label ? `${label} hue` : undefined"
+        @change="sheetValue = $event"
+        @close="close"
+      />
+    </div>
+    <template #footer>
+      <UDrawerActions show-confirm @cancel="cancelSheet" @confirm="confirmSheet" />
+    </template>
+  </UDrawerMobile>
+  <div v-if="inline" class="u-color-picker__inline">
     <ColorPanel
       :value="current"
       :presets="presets"
@@ -281,15 +346,11 @@ defineExpose(exposed);
 }
 
 .u-color-picker__trigger.is-open {
-  border-color: var(--uilo-color-focus-ring);
-  box-shadow: 0 0 0 var(--uilo-focus-ring-width)
-    color-mix(in oklch, var(--uilo-color-focus-ring) 18%, transparent);
+  border-color: var(--uilo-color-border-strong);
 }
 
 .u-color-picker__trigger:focus-visible {
-  border-color: var(--uilo-color-focus-ring);
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
+  border-color: var(--uilo-color-border-strong);
 }
 
 .u-color-picker__trigger.is-disabled {
@@ -327,11 +388,30 @@ defineExpose(exposed);
 
 .u-color-picker__inline {
   box-sizing: border-box;
-  width: max-content;
+  width: fit-content;
+  max-width: 100%;
   padding: var(--uilo-space-2);
   background: var(--uilo-color-bg-raised);
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   box-shadow: var(--uilo-shadow-md);
+}
+
+@media (pointer: coarse) {
+  .u-color-picker__sheet {
+    padding: var(--uilo-space-6);
+  }
+
+  .u-color-picker__inline {
+    width: 100%;
+  }
+}
+
+:global(html[data-uilo-touch] .u-color-picker__sheet) {
+  padding: var(--uilo-space-6);
+}
+
+:global(html[data-uilo-touch] .u-color-picker__inline) {
+  width: 100%;
 }
 </style>
