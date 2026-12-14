@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-color-picker](https://github.com/UiloOrg/kit-color-picker)
-- 文档：[uilo.dev/zh-CN/components/color-picker](https://uilo.dev/zh-CN/components/color-picker)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/color-picker](https://uiloorg.github.io/kit/zh-CN/components/color-picker)
 
 ## 安装
 
