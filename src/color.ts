@@ -22,12 +22,13 @@ export const hexToRgb = (input: string): Rgb | null => {
   };
 };
 
+export const normalizeHex = (input: string): string => {
+  const rgb = hexToRgb(input);
+  if (!rgb) return input.trim();
+  return rgbToHex(rgb);
+};
+
 export const rgbToHex = ({ r, g, b }: Rgb): string =>
   `#${[r, g, b]
     .map((channel) => clampChannel(Math.round(channel), 0, 255).toString(16).padStart(2, '0'))
     .join('')}`;
-
-export const normalizeHex = (input: string): string => {
-  const rgb = hexToRgb(input);
-  return rgb ? rgbToHex(rgb) : input.trim();
-};
