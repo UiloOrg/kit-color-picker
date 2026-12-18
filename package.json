@@ -89,19 +89,5 @@
   },
   "publishConfig": {
     "access": "restricted"
-  },
-  "uilo": {
-    "name": "UColorPicker",
-    "since": "0.1.0",
-    "examplesOrder": [
-      "BasicDemo",
-      "InlineDemo"
-    ],
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
