@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-color-picker/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 可视化选择颜色，支持色板拖动、色相调节、十六进制输入与预设色。
 
 - 分类：表单
