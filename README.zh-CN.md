@@ -12,7 +12,6 @@
 可视化选择颜色，支持色板拖动、色相调节、十六进制输入与预设色。
 
 - 分类：表单
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-color-picker](https://github.com/UiloOrg/kit-color-picker)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/color-picker](https://uiloorg.github.io/kit/zh-CN/components/color-picker)
 

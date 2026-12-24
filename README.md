@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-color-picker/blob/main/R
 Pick colors visually with a saturation panel, hue slider, hex input and presets.
 
 - Category: Form
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-color-picker](https://github.com/UiloOrg/kit-color-picker)
 - Documentation: [uiloorg.github.io/kit/components/color-picker](https://uiloorg.github.io/kit/components/color-picker)
 
