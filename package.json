@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-color-picker",
   "version": "1.0.0",
-  "description": "Uilo base-vue UColorPicker 组件",
+  "description": "UColorPicker component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
