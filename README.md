@@ -122,22 +122,6 @@ Color picker size.
 'sm' | 'md' | 'lg';
 ```
 
-#### `Placement`
-
-Legacy side type kept for compatibility.
-
-```ts
-AnchorSide;
-```
-
-#### `OverlayTarget`
-
-Overlay target: element, selector, or null for the default overlay container.
-
-```ts
-HTMLElement | string | null | undefined;
-```
-
 #### `SubComponents`
 
 Internal component configuration.
@@ -146,14 +130,6 @@ Internal component configuration.
 | ---------- | ------------------------ | ------- | ----------------- |
 | `popover?` | `ColorPickerPopoverPart` | `—`     | Internal popover. |
 | `drawer?`  | `ColorPickerDrawerPart`  | `—`     | Internal drawer.  |
-
-#### `AnchorSide`
-
-Side of the floating layer relative to its trigger.
-
-```ts
-'top' | 'bottom' | 'left' | 'right';
-```
 
 #### `ColorPickerPopoverPart`
 
@@ -172,11 +148,3 @@ Internal drawer configuration.
 | --------- | ---------------------------- | ------- | ----------- |
 | `props?`  | `Partial<MobileDrawerProps>` | `—`     | —           |
 | `events?` | `EventHandlers<DrawerEmits>` | `—`     | —           |
-
-#### `EventHandlers`
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```
